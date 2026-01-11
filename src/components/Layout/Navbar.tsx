@@ -17,10 +17,10 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-white/5 bg-black/60 backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 lg:px-0">
-        <Link to="/" className="flex items-center gap-2">
-          <span className="inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-lg shadow-brand-500/40">
+        <Link to="/" className="flex items-center gap-2 group">
+          <span className="inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-2xl bg-black border border-white/10 shadow-[0_0_15px_rgba(245,158,11,0.3)] transition-all group-hover:shadow-[0_0_25px_rgba(245,158,11,0.5)]">
             <img
               src={logoSrc}
               alt="CRK Security & Risk Management Advisory"
@@ -28,24 +28,24 @@ export function Navbar() {
             />
           </span>
           <div className="leading-tight">
-            <p className="text-sm font-semibold tracking-[0.18em] text-brand-600">
+            <p className="text-sm font-semibold tracking-[0.18em] text-brand-400">
               CRK
             </p>
-            <p className="text-sm font-bold text-slate-900">
+            <p className="text-sm font-bold text-white uppercase tracking-tighter">
               Security Services
             </p>
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 lg:flex">
+        <nav className="hidden items-center gap-6 text-sm font-medium text-slate-400 lg:flex">
           {navItems.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
                 [
-                  'relative transition-colors hover:text-slate-900',
-                  isActive ? 'text-slate-900' : ''
+                  'relative transition-colors hover:text-white',
+                  isActive ? 'text-white' : ''
                 ].join(' ')
               }
             >
@@ -65,9 +65,9 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <p className="hidden text-xs font-medium text-slate-500 md:block">
+          <p className="hidden text-xs font-medium text-slate-400 md:block text-right">
             24/7 Control Room
-            <span className="block text-sm font-semibold text-slate-900">
+            <span className="block text-sm font-semibold text-brand-300">
               +91-98765-43210
             </span>
           </p>
@@ -79,7 +79,7 @@ export function Navbar() {
           </Link>
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-100 lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-400 transition hover:bg-white/5 lg:hidden"
             aria-label="Toggle menu"
           >
             {mobileMenuOpen ? (

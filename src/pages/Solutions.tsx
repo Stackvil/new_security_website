@@ -32,22 +32,22 @@ export function Solutions() {
             {solutions.map((solution) => (
               <article
                 key={solution.title}
-                className="glass-panel flex flex-col rounded-3xl p-5"
+                className="glass-panel group flex flex-col rounded-3xl p-5"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <h3 className="text-sm font-semibold text-slate-900">
+                  <h3 className="text-sm font-semibold text-white group-hover:text-brand-300 transition-colors">
                     {solution.title}
                   </h3>
-                  <span className="rounded-full bg-brand-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-600">
+                  <span className="rounded-full bg-brand-500/10 border border-brand-500/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-300">
                     {solution.tag}
                   </span>
                 </div>
-                <p className="mt-3 text-sm text-slate-600">{solution.copy}</p>
+                <p className="mt-3 text-sm text-slate-400">{solution.copy}</p>
               </article>
             ))}
           </div>
           <div className="space-y-4">
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-slate-300">
               Our solutions team works closely with OEM partners to design a
               secure, yet practical, system that covers cameras, access control,
               alarms and communication. Everything is monitored centrally while

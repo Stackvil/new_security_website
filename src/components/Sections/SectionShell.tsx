@@ -3,8 +3,8 @@ import type { ReactNode } from 'react';
 
 type SectionShellProps = {
   eyebrow?: string;
-  title: string;
-  subtitle?: string;
+  title: ReactNode;
+  subtitle?: ReactNode;
   children: ReactNode;
 };
 
@@ -28,11 +28,11 @@ export function SectionShell({
             {eyebrow}
           </p>
         )}
-        <h2 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
+        <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl">
           {title}
         </h2>
         {subtitle && (
-          <p className="mt-3 text-sm text-slate-600 sm:text-base">{subtitle}</p>
+          <div className="mt-3 text-sm text-slate-300 sm:text-base">{subtitle}</div>
         )}
       </motion.header>
       <motion.div

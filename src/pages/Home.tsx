@@ -1,9 +1,10 @@
+import { SectionShell } from '../components/Sections/SectionShell';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { HeroImageStrip } from '../components/Hero/HeroImageStrip';
-import { SectionShell } from '../components/Sections/SectionShell';
 
 export function Home() {
+  const imagesPath = `${import.meta.env.BASE_URL ?? '/'}images/`;
+
   return (
     <main className="pt-24">
       <section className="mx-auto flex max-w-6xl flex-col gap-10 px-4 pb-16 pt-10 lg:flex-row lg:items-center lg:gap-14 lg:px-0">
@@ -20,15 +21,15 @@ export function Home() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.05 }}
-            className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl"
+            className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-7xl leading-tight"
           >
-            Security services that protect every corner of your world.
+            Security services that <span className="text-gradient">protect every corner</span> of your world.
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.12 }}
-            className="text-sm text-slate-600 sm:text-base"
+            className="text-sm text-slate-300 sm:text-base"
           >
             CRK Security Services brings together trained manpower, intelligent
             monitoring and rapid response teams to keep your people, premises
@@ -48,7 +49,7 @@ export function Home() {
             </Link>
             <Link
               to="/services"
-              className="rounded-full border border-slate-300 px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-slate-800 transition hover:border-brand-400 hover:bg-brand-50"
+              className="rounded-full border border-slate-600 px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:border-brand-400 hover:bg-white/5"
             >
               Explore services
             </Link>
@@ -57,29 +58,30 @@ export function Home() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.2 }}
-            className="mt-2 grid max-w-md grid-cols-3 gap-4 text-xs text-slate-500"
+            className="mt-2 grid max-w-lg grid-cols-3 gap-8 text-[11px] uppercase tracking-wider text-slate-500"
           >
             <div>
-              <dt className="font-semibold text-slate-900">120+</dt>
-              <dd>corporate &amp; residential sites under protection</dd>
+              <dt className="text-2xl font-bold text-accent-400 mb-1">120+</dt>
+              <dd>Sites Under Protection</dd>
             </div>
             <div>
-              <dt className="font-semibold text-slate-900">24/7</dt>
-              <dd>central command &amp; quick response control room</dd>
+              <dt className="text-2xl font-bold text-brand-400 mb-1">24/7</dt>
+              <dd>Command Centre</dd>
             </div>
             <div>
-              <dt className="font-semibold text-slate-900">8+ yrs</dt>
-              <dd>average field experience of on-ground supervisors</dd>
+              <dt className="text-2xl font-bold text-accent-400 mb-1">8+ yrs</dt>
+              <dd>Avg. Experience</dd>
             </div>
           </motion.dl>
         </div>
         <motion.div
-          initial={{ opacity: 0, x: 40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.85, delay: 0.12 }}
-          className="flex-1"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1 }}
+          className="hidden lg:block lg:flex-1"
         >
-          <HeroImageStrip />
+          {/* Spacer for 3D Globe visibility */}
+          <div className="h-[400px] w-full" />
         </motion.div>
       </section>
 
@@ -108,14 +110,14 @@ export function Home() {
               className="glass-panel group flex flex-col justify-between rounded-3xl p-6 transition hover:-translate-y-1 hover:border-brand-100 hover:bg-brand-50"
             >
               <div>
-                <h3 className="text-base font-semibold text-slate-900">
+                <h3 className="text-base font-semibold text-white">
                   {card.title}
                 </h3>
-                <p className="mt-3 text-sm text-slate-600">{card.copy}</p>
+                <p className="mt-3 text-sm text-slate-400">{card.copy}</p>
               </div>
               <div className="mt-6 flex items-center justify-between text-xs text-slate-500">
                 <span>Learn more</span>
-                <span className="rounded-full bg-brand-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-600">
+                <span className="rounded-full bg-brand-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-400">
                   CRK
                 </span>
               </div>
@@ -130,8 +132,8 @@ export function Home() {
         subtitle="Instead of coordinating multiple vendors, our clients rely on one integrated team that understands their sites in depth."
       >
         <div className="grid gap-6 md:grid-cols-3">
-          <div className="glass-panel rounded-3xl p-6 text-sm text-slate-600">
-            <h3 className="text-sm font-semibold text-slate-900">
+          <div className="glass-panel rounded-3xl p-6 text-sm text-slate-400">
+            <h3 className="text-sm font-semibold text-white">
               Security-first hiring
             </h3>
             <p className="mt-2">
@@ -139,8 +141,8 @@ export function Home() {
               are mandatory for every guard, bouncer and supervisor we deploy.
             </p>
           </div>
-          <div className="glass-panel rounded-3xl p-6 text-sm text-slate-600">
-            <h3 className="text-sm font-semibold text-slate-900">
+          <div className="glass-panel rounded-3xl p-6 text-sm text-slate-400">
+            <h3 className="text-sm font-semibold text-white">
               Training &amp; refresher drills
             </h3>
             <p className="mt-2">
@@ -148,8 +150,8 @@ export function Home() {
               control, emergency response, fire safety and customer handling.
             </p>
           </div>
-          <div className="glass-panel rounded-3xl p-6 text-sm text-slate-600">
-            <h3 className="text-sm font-semibold text-slate-900">
+          <div className="glass-panel rounded-3xl p-6 text-sm text-slate-400">
+            <h3 className="text-sm font-semibold text-white">
               Transparent reporting
             </h3>
             <p className="mt-2">
@@ -160,19 +162,67 @@ export function Home() {
         </div>
       </SectionShell>
 
+      {/* New Photo Grid Section */}
+      <SectionShell
+        eyebrow="On Duty"
+        title="Professionalism in action."
+        subtitle="Our personnel are trained to handle diverse environments from corporate lobbies to industrial perimeters."
+      >
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 h-96">
+          <div className="col-span-2 row-span-2 relative group overflow-hidden rounded-3xl border border-white/10">
+            <img
+              src={`${imagesPath}Armed-Security-Guard-in-Stockbridge.jpg`}
+              alt="Security detail"
+              className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+            <p className="absolute bottom-6 left-6 text-sm font-semibold text-white">Corporate Security</p>
+          </div>
+          <div className="relative group overflow-hidden rounded-3xl border border-white/10">
+            <img
+              src={`${imagesPath}istockphoto-636724430-612x612.jpg`}
+              alt="Surveillance"
+              className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+            <p className="absolute bottom-4 left-4 text-xs font-semibold text-white">Surveillance</p>
+          </div>
+          <div className="relative group overflow-hidden rounded-3xl border border-white/10">
+            <img
+              src={`${imagesPath}Security-Guard-Employment-Opportunities.jpg`}
+              alt="Guard"
+              className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+            <p className="absolute bottom-4 left-4 text-xs font-semibold text-white">Patrol</p>
+          </div>
+          <div className="col-span-2 relative group overflow-hidden rounded-3xl border border-white/10">
+            <img
+              src={`${imagesPath}k9-security-melbourne.jpg`}
+              alt="Team"
+              className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+            <p className="absolute bottom-4 left-4 text-xs font-semibold text-white">Rapid Response Team</p>
+          </div>
+        </div>
+
+
+      </SectionShell>
+
       <SectionShell
         eyebrow="Testimonials"
         title="Trusted by businesses, communities and high-profile individuals."
       >
         <div className="grid gap-6 lg:grid-cols-[1.2fr,1fr]">
           <div className="glass-panel rounded-3xl p-6">
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-slate-300">
               “CRK has been our security partner across multiple facilities. The
               guards are always punctual and the supervisors are extremely
               responsive. Their control room has helped us detect and prevent
               several potential incidents.”
             </p>
-            <p className="mt-4 text-sm font-semibold text-slate-900">
+            <p className="mt-4 text-sm font-semibold text-white">
               Daniel Rao
             </p>
             <p className="text-xs text-slate-500">
@@ -180,12 +230,12 @@ export function Home() {
             </p>
           </div>
           <div className="space-y-4">
-            <div className="glass-panel rounded-3xl p-5 text-sm text-slate-600">
+            <div className="glass-panel rounded-3xl p-5 text-sm text-slate-300">
               “CRK’s event security team understands protocol and VIP movement
               extremely well. Their planning and coordination with our staff is
               seamless.”
             </div>
-            <div className="glass-panel rounded-3xl p-5 text-sm text-slate-600">
+            <div className="glass-panel rounded-3xl p-5 text-sm text-slate-300">
               “We rely on their night patrols and CCTV monitoring to secure our
               gated community. Response to any escalation is quick and measured.”
             </div>
@@ -197,7 +247,7 @@ export function Home() {
         eyebrow="Let’s Secure Your World"
         title="Book a security assessment today."
       >
-        <div className="glass-panel flex flex-col items-start justify-between gap-4 rounded-3xl bg-gradient-to-r from-brand-600 via-brand-500 to-brand-400 p-7 text-white sm:flex-row sm:items-center">
+        <div className="glass-panel flex flex-col items-start justify-between gap-4 rounded-3xl bg-brand-600/20 border-brand-500/30 p-7 text-white sm:flex-row sm:items-center">
           <div>
             <h3 className="text-lg font-semibold">
               Share your requirement. Our security consultant will respond
@@ -211,7 +261,7 @@ export function Home() {
           <div className="flex flex-wrap gap-3">
             <Link
               to="/contact"
-              className="rounded-full bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand-600 shadow-lg shadow-brand-900/30 transition hover:bg-slate-100"
+              className="rounded-full bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand-500 shadow-lg shadow-brand-900/30 transition hover:bg-slate-100"
             >
               Get in touch
             </Link>
@@ -224,7 +274,7 @@ export function Home() {
           </div>
         </div>
       </SectionShell>
-    </main>
+    </main >
   );
 }
 

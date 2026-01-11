@@ -1,4 +1,5 @@
 import { SectionShell } from '../components/Sections/SectionShell';
+import { motion } from 'framer-motion';
 
 const services = [
   {
@@ -62,33 +63,37 @@ export function Services() {
     <main className="pt-24">
       <SectionShell
         eyebrow="Services"
-        title="Specialised security services for every type of facility."
-        subtitle="We combine people, processes and technology to create multiple layers of protection across your campus, plant or community. Whether you need a single guard for a boutique store or a 200+ guard deployment for a large industrial complex, our teams scale with you."
+        title={<span className="text-white">Specialised security services for every type of facility.</span>}
+        subtitle={<span className="text-slate-300">We combine people, processes and technology to create multiple layers of protection across your campus, plant or community. Whether you need a single guard for a boutique store or a 200+ guard deployment for a large industrial complex, our teams scale with you.</span>}
       >
         <div className="grid gap-6 md:grid-cols-2">
-          {services.map((service) => (
-            <article
+          {services.map((service, i) => (
+            <motion.article
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
               key={service.title}
-              className="glass-panel flex flex-col rounded-3xl p-6"
+              className="glass-panel flex flex-col rounded-3xl p-6 group"
             >
-              <h3 className="text-base font-semibold text-slate-900">
+              <h3 className="text-base font-semibold text-brand-300 group-hover:text-brand-200 transition-colors">
                 {service.title}
               </h3>
-              <p className="mt-3 text-sm text-slate-600">{service.copy}</p>
-              <ul className="mt-4 space-y-1.5 text-xs text-slate-500">
+              <p className="mt-3 text-sm text-slate-300">{service.copy}</p>
+              <ul className="mt-4 space-y-1.5 text-xs text-slate-400">
                 {service.bullets.map((point) => (
                   <li key={point} className="flex gap-2">
-                    <span className="mt-1 h-1.5 w-1.5 rounded-full bg-brand-400" />
+                    <span className="mt-1 h-1.5 w-1.5 rounded-full bg-accent-500 shadow-[0_0_8px_rgba(251,191,36,0.5)]" />
                     <span>{point}</span>
                   </li>
                 ))}
               </ul>
-            </article>
+            </motion.article>
           ))}
         </div>
-        <div className="mt-10 grid gap-6 md:grid-cols-3 text-xs text-slate-600">
-          <div>
-            <h3 className="text-sm font-semibold text-slate-900">
+        <div className="mt-10 grid gap-6 md:grid-cols-3 text-xs text-slate-400">
+          <div className="glass-panel p-6 rounded-2xl">
+            <h3 className="text-sm font-semibold text-white">
               Sectors we serve
             </h3>
             <ul className="mt-2 space-y-1">
@@ -98,8 +103,8 @@ export function Services() {
               <li>Manufacturing, logistics &amp; warehouses</li>
             </ul>
           </div>
-          <div>
-            <h3 className="text-sm font-semibold text-slate-900">
+          <div className="glass-panel p-6 rounded-2xl">
+            <h3 className="text-sm font-semibold text-white">
               Guard profiles
             </h3>
             <ul className="mt-2 space-y-1">
@@ -109,8 +114,8 @@ export function Services() {
               <li>K9 handlers and specialised teams (on request)</li>
             </ul>
           </div>
-          <div>
-            <h3 className="text-sm font-semibold text-slate-900">
+          <div className="glass-panel p-6 rounded-2xl">
+            <h3 className="text-sm font-semibold text-white">
               Compliance &amp; licences
             </h3>
             <ul className="mt-2 space-y-1">

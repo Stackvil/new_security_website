@@ -3,11 +3,13 @@
 @tailwind utilities;
 
 body {
-  @apply bg-slate-50 text-slate-900 antialiased;
+  @apply bg-dark-900 text-slate-100 antialiased selection:bg-brand-500/30;
 }
 
 .glass-panel {
-  @apply bg-white backdrop-blur-xl border border-slate-200 shadow-soft;
+  @apply bg-black/40 backdrop-blur-xl border border-white/5 shadow-2xl hover:border-brand-400/50 hover:bg-black/60 transition-all duration-500;
 }
 
-
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-400 via-brand-200 to-white;
+}

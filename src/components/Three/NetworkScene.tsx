@@ -9,9 +9,9 @@ function NodeGrid() {
         <mesh key={`${x}-${z}`} position={[x * 0.35, 0, z * 0.4]}>
           <sphereGeometry args={[0.06, 16, 16]} />
           <meshStandardMaterial
-            color="#22d3ee"
-            emissive="#22d3ee"
-            emissiveIntensity={0.5}
+            color="#fbbf24"
+            emissive="#fbbf24"
+            emissiveIntensity={0.8}
           />
         </mesh>
       );
@@ -22,22 +22,17 @@ function NodeGrid() {
 
 export function NetworkScene() {
   return (
-    <div className="h-64 w-full overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-brand-50 to-sky-100">
+    <div className="h-64 w-full overflow-hidden rounded-3xl border border-white/10 glass-panel">
       <Canvas camera={{ position: [1.8, 1.4, 2.4], fov: 42 }}>
-        <color attach="background" args={['#0f172a']} />
         <ambientLight intensity={0.6} />
         <directionalLight
           position={[2, 3, 2]}
           intensity={1.6}
-          color="#22d3ee"
+          color="#fbbf24"
         />
-        <Float floatIntensity={0.8} rotationIntensity={0.4}>
+        <Float floatIntensity={1.2} rotationIntensity={0.8}>
           <NodeGrid />
         </Float>
-        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.3, 0]}>
-          <planeGeometry args={[5, 5]} />
-          <meshStandardMaterial color="#0f172a" />
-        </mesh>
       </Canvas>
     </div>
   );

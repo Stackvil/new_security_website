@@ -28,21 +28,19 @@ export function Testimonials() {
         eyebrow="Testimonials"
         title="What our clients say about working with CRK."
       >
-        <div className="mb-6 text-xs text-slate-500">
-          The feedback below has been shared by clients across retail, housing
-          societies and industrial plants who work with our teams on a daily
-          basis.
+        <div className="mb-6 text-xs text-slate-500 uppercase tracking-widest">
+          Feedback from verified clients across retail, commercial and industrial sectors.
         </div>
         <div className="grid gap-6 md:grid-cols-3">
           {testimonials.map((t) => (
             <article
               key={t.name}
-              className="glass-panel flex flex-col rounded-3xl p-5"
+              className="glass-panel flex flex-col justify-between rounded-3xl p-6 hover:border-brand-500/30 transition-all border-l-4 border-l-accent-400"
             >
-              <p className="text-sm text-slate-600">“{t.quote}”</p>
-              <div className="mt-5 text-xs text-slate-500">
-                <p className="font-semibold text-slate-900">{t.name}</p>
-                <p>{t.role}</p>
+              <p className="text-sm text-slate-300 italic">“{t.quote}”</p>
+              <div className="mt-6 text-xs text-slate-500">
+                <p className="font-semibold text-white">{t.name}</p>
+                <p className="text-brand-400 mt-1">{t.role}</p>
               </div>
             </article>
           ))}

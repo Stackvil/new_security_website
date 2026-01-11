@@ -29,8 +29,16 @@ export function About() {
         title="A security partner that behaves like your in-house protection team."
         subtitle="CRK Security Services was built by professionals with decades of experience in industrial security, crisis management and large-scale facility administration."
       >
-        <div className="grid gap-10 lg:grid-cols-[1.1fr,0.9fr]">
-          <div className="space-y-6 text-sm text-slate-600">
+        <div className="grid gap-10 lg:grid-cols-[1.2fr,0.8fr] mb-12">
+          <div className="relative h-64 lg:h-auto overflow-hidden rounded-3xl border border-white/10 group">
+            <img
+              src={`${import.meta.env.BASE_URL ?? '/'}images/il_fullxfull.7211061540_kr9o.avif`}
+              alt="About CRK"
+              className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+          </div>
+          <div className="space-y-6 text-sm text-slate-300">
             <p>
               We understand that every site is unique. Our approach always
               begins with a detailed assessment of your layout, people movement,
@@ -49,32 +57,32 @@ export function About() {
               us year after year as their long-term security partner.
             </p>
             <p>
-               Management reviews and client feedback sessions are scheduled at
-               regular intervals, ensuring that every learning from the ground
-               is translated into stronger processes and better-trained teams.
+              Management reviews and client feedback sessions are scheduled at
+              regular intervals, ensuring that every learning from the ground
+              is translated into stronger processes and better-trained teams.
             </p>
           </div>
-          <div className="grid gap-4 rounded-3xl border border-slate-200 bg-slate-50 p-5">
-            {pillars.map((pillar) => (
-              <div
-                key={pillar.title}
-                className="flex items-start justify-between gap-3 rounded-2xl bg-white p-4"
-              >
-                <div>
-                  <h3 className="text-sm font-semibold text-slate-900">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-2 text-xs text-slate-600">{pillar.copy}</p>
-                </div>
-                <div className="text-right text-xs text-slate-500">
-                  <p className="text-lg font-semibold text-brand-600">
-                    {pillar.metric}
-                  </p>
-                  <p>{pillar.label}</p>
-                </div>
+        </div>
+        <div className="grid gap-4 rounded-3xl border border-white/5 bg-black/40 p-5">
+          {pillars.map((pillar) => (
+            <div
+              key={pillar.title}
+              className="flex items-start justify-between gap-3 rounded-2xl bg-black/60 border border-white/10 p-4 transition-all hover:bg-black/80"
+            >
+              <div>
+                <h3 className="text-sm font-semibold text-brand-300">
+                  {pillar.title}
+                </h3>
+                <p className="mt-2 text-xs text-slate-400">{pillar.copy}</p>
               </div>
-            ))}
-          </div>
+              <div className="text-right text-xs text-slate-400">
+                <p className="text-lg font-bold text-accent-400">
+                  {pillar.metric}
+                </p>
+                <p>{pillar.label}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </SectionShell>
     </main>
